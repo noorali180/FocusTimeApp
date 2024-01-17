@@ -36,8 +36,4 @@ const styles = StyleSheet.create({
     // justifyContent: "center",
     paddingTop: Platform.OS === "android" ? StatusBar.currentHeight : 0,
   },
-  text: {
-    fontSize: 30,
-    color: colors.white,
-  },
 });

@@ -3,6 +3,7 @@ import { View, StyleSheet, Text } from "react-native";
 import { TextInput } from "react-native-paper";
 import { colors } from "../utils/colors";
 import { RoundedButton } from "./RoundedButton";
+import { spacing } from "../utils/sizes";
 
 function FocusTimeHome({ addSubject }) {
   const [subject, setSubject] = useState(null);
@@ -33,14 +34,14 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   inputContainer: {
-    padding: 20,
+    padding: spacing.md,
     justifyContent: "top",
     alignItems: "center",
     flexDirection: "row",
   },
   textInput: {
     flex: 1,
-    marginRight: 10,
+    marginRight: spacing.sm,
   },
   button: {
     justifyContent: "center",
