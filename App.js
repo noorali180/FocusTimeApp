@@ -9,7 +9,7 @@ import {
 } from "react-native";
 import { colors } from "./src/utils/colors";
 import { TextInput } from "react-native-paper";
-import FocusTimeHome from "./src/components/FocusTimeHome";
+import FocusTimeHome from "./src/features/FocusTimeHome";
 import { useState } from "react";
 
 export default function App() {
@@ -31,7 +31,7 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.blue,
+    backgroundColor: colors.primary,
     // alignItems: "center",
     // justifyContent: "center",
     paddingTop: Platform.OS === "android" ? StatusBar.currentHeight : 0,

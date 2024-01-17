@@ -2,7 +2,7 @@ import { useState } from "react";
 import { View, StyleSheet, Text } from "react-native";
 import { TextInput } from "react-native-paper";
 import { colors } from "../utils/colors";
-import { RoundedButton } from "./RoundedButton";
+import { RoundedButton } from "../components/RoundedButton";
 import { spacing } from "../utils/sizes";
 
 function FocusTimeHome({ addSubject }) {
