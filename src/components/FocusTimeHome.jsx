@@ -2,18 +2,27 @@ import { useState } from "react";
 import { View, StyleSheet, Text } from "react-native";
 import { TextInput } from "react-native-paper";
 import { colors } from "../utils/colors";
+import { RoundedButton } from "./RoundedButton";
 
-function FocusTimeHome() {
+function FocusTimeHome({ addSubject }) {
   const [subject, setSubject] = useState(null);
+
+  function handleSubmit() {
+    addSubject(subject);
+  }
+
   return (
     <View style={styles.container}>
       <View style={styles.inputContainer}>
         <TextInput
+          style={styles.textInput}
           label={"What would you like to focus on"}
           value={subject}
           onChangeText={setSubject}
         />
-        <Text style={styles.text}>{subject}</Text>
+        <View style={styles.button}>
+          <RoundedButton size={50} title={"+"} onPress={handleSubmit} />
+        </View>
       </View>
     </View>
   );
@@ -24,13 +33,17 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   inputContainer: {
-    flex: 0.5,
     padding: 20,
     justifyContent: "top",
-    backgroundColor: "red",
+    alignItems: "center",
+    flexDirection: "row",
   },
-  text: {
-    color: colors.white,
+  textInput: {
+    flex: 1,
+    marginRight: 10,
+  },
+  button: {
+    justifyContent: "center",
   },
 });
 

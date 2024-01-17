@@ -10,11 +10,19 @@ import {
 import { colors } from "./src/utils/colors";
 import { TextInput } from "react-native-paper";
 import FocusTimeHome from "./src/components/FocusTimeHome";
+import { useState } from "react";
 
 export default function App() {
+  const [curSubject, setCurSubject] = useState(null);
   return (
     <SafeAreaView style={styles.container}>
-      <FocusTimeHome />
+      {!curSubject ? (
+        <FocusTimeHome addSubject={setCurSubject} />
+      ) : (
+        <View>
+          <Text>I am going to render the focus for "{curSubject}" </Text>
+        </View>
+      )}
       <ExpoStatusBar style="auto" />
     </SafeAreaView>
   );
