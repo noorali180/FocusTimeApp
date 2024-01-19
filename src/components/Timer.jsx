@@ -10,7 +10,7 @@ function Timer({ focusedSubject, onTimerEnd, clearSubject }) {
   const [isStarted, setIsStarted] = useState(false);
   const [progress, setProgress] = useState(1);
 
-  // (progress) => {setProgress(progress)}
+  //// (progress) => {setProgress(progress)}
 
   return (
     <View style={styles.container}>
