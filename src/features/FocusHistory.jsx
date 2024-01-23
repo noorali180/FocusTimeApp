@@ -3,7 +3,10 @@ import { fontSizes, spacing } from "../utils/sizes";
 import { colors } from "../utils/colors";
 
 function FocusHistory({ history }) {
-  if (!history.length) return;
+  if (!history.length)
+    return (
+      <Text style={styles.title}>We have'nt focused on anything yet :(</Text>
+    );
 
   return (
     <View style={styles.container}>
