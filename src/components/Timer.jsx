@@ -30,7 +30,7 @@ function Timer({ focusedSubject, onTimerEnd, clearSubject }) {
 
   const [isStarted, setIsStarted] = useState(false);
   const [progress, setProgress] = useState(1);
-  const [minutes, setMinutes] = useState(0.1);
+  const [minutes, setMinutes] = useState();
 
   //// (progress) => {setProgress(progress)}
 
@@ -39,6 +39,8 @@ function Timer({ focusedSubject, onTimerEnd, clearSubject }) {
     setIsStarted(false);
     setProgress(1);
     reset();
+    onTimerEnd(focusedSubject);
+    clearSubject(null);
   };
 
   return (
@@ -112,7 +114,11 @@ function Timer({ focusedSubject, onTimerEnd, clearSubject }) {
         />
       </View>
       <View style={styles.backButtonWrapper}>
-        <TouchableOpacity onPress={() => {}}>
+        <TouchableOpacity
+          onPress={() => {
+            clearSubject(null);
+          }}
+        >
           <View style={styles.backButton}>
             <Text style={styles.backButtonText}>&larr;</Text>
             <Text style={styles.backButtonText}>Back...</Text>

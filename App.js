@@ -4,18 +4,26 @@ import { colors } from "./src/utils/colors";
 import FocusTimeHome from "./src/features/FocusTimeHome";
 import { useState } from "react";
 import Timer from "./src/components/Timer";
+import FocusHistory from "./src/features/FocusHistory";
 
 export default function App() {
   const [curSubject, setCurSubject] = useState(null);
+  const [history, setHistory] = useState([]);
+
   return (
     <SafeAreaView style={styles.container}>
       {!curSubject ? (
-        <FocusTimeHome addSubject={setCurSubject} />
+        <>
+          <FocusTimeHome addSubject={setCurSubject} />
+          <FocusHistory history={history} />
+        </>
       ) : (
         <Timer
           focusedSubject={curSubject}
-          onTimerEnd={() => {}}
-          clearSubject={() => {}}
+          onTimerEnd={(focusedSubject) => {
+            setHistory([...history, focusedSubject]);
+          }}
+          clearSubject={setCurSubject}
         />
       )}
       <ExpoStatusBar style="auto" />
