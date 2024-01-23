@@ -1,4 +1,10 @@
-import { StyleSheet, Text, View, Vibration } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  View,
+  Vibration,
+  TouchableOpacity,
+} from "react-native";
 import { Countdown } from "./CountDown";
 import { RoundedButton } from "./RoundedButton";
 import { useState } from "react";
@@ -76,7 +82,7 @@ function Timer({ focusedSubject, onTimerEnd, clearSubject }) {
             Enter time you want to focus (max 60):
           </Text>
           <TextInput
-            value={minutes}
+            // value={minutes}
             disabled={isStarted}
             onChangeText={(value) => {
               const cusTime = parseInt(value);
@@ -96,11 +102,12 @@ function Timer({ focusedSubject, onTimerEnd, clearSubject }) {
         />
       </View>
       <View style={styles.backButtonWrapper}>
-        <RoundedButton
-          style={{ backgroundColor: "red" }}
-          size={60}
-          title="&larr;"
-        />
+        <TouchableOpacity onPress={() => {}}>
+          <View style={styles.backButton}>
+            <Text style={styles.backButtonText}>&larr;</Text>
+            <Text style={styles.backButtonText}>Back...</Text>
+          </View>
+        </TouchableOpacity>
       </View>
     </View>
   );
@@ -150,6 +157,16 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     paddingBottom: 40,
+  },
+  backButton: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+  },
+  backButtonText: {
+    fontSize: 25,
+    color: colors.tertiary,
   },
 });
 
