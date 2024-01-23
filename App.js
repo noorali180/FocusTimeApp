@@ -1,14 +1,6 @@
 import { StatusBar as ExpoStatusBar } from "expo-status-bar";
-import {
-  Platform,
-  SafeAreaView,
-  StyleSheet,
-  Text,
-  View,
-  StatusBar,
-} from "react-native";
+import { Platform, SafeAreaView, StyleSheet, StatusBar } from "react-native";
 import { colors } from "./src/utils/colors";
-import { TextInput } from "react-native-paper";
 import FocusTimeHome from "./src/features/FocusTimeHome";
 import { useState } from "react";
 import Timer from "./src/components/Timer";

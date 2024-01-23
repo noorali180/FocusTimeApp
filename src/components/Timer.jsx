@@ -1,14 +1,25 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View, Vibration } from "react-native";
 import { Countdown } from "./CountDown";
 import { RoundedButton } from "./RoundedButton";
 import { useState } from "react";
 import { fontSizes, spacing } from "../utils/sizes";
 import { colors } from "../utils/colors";
-import { ProgressBar } from "react-native-paper";
+import { ProgressBar, TextInput } from "react-native-paper";
+
+const ONE_SECOND_IN_MS = 1000;
+
+const PATTERN = [
+  1 * ONE_SECOND_IN_MS,
+  1 * ONE_SECOND_IN_MS,
+  1 * ONE_SECOND_IN_MS,
+  1 * ONE_SECOND_IN_MS,
+  1 * ONE_SECOND_IN_MS,
+];
 
 function Timer({ focusedSubject, onTimerEnd, clearSubject }) {
   const [isStarted, setIsStarted] = useState(false);
   const [progress, setProgress] = useState(1);
+  const [minutes, setMinutes] = useState(0.1);
 
   //// (progress) => {setProgress(progress)}
 
@@ -16,37 +27,60 @@ function Timer({ focusedSubject, onTimerEnd, clearSubject }) {
     <View style={styles.container}>
       <View style={styles.countDown}>
         <Countdown
+          minutes={minutes}
           isPaused={!isStarted}
           onProgress={setProgress}
-          onEnd={() => {}}
+          onEnd={() => {
+            Vibration.vibrate(PATTERN);
+          }}
         />
         <View style={{ padding: spacing.xxl, alignItems: "center" }}>
           <Text style={styles.title}>Focusing on:</Text>
           <Text style={styles.titleTask}>{focusedSubject}</Text>
         </View>
       </View>
-      <View style={{ paddingTop: 10 }}>
+      <View style={{ paddingBottom: 5, paddingTop: 10 }}>
         <ProgressBar
           color={colors.secondary}
           progress={progress}
           style={{ height: spacing.sm }}
         />
       </View>
-      <View style={styles.buttonWrapper}>
-        {!isStarted && (
+      <View style={styles.timerControlsWrapper}>
+        <View style={styles.timerControlButtons}>
           <RoundedButton
-            size={100}
-            title="start"
-            onPress={() => setIsStarted(!isStarted)}
+            size={70}
+            title={10}
+            onPress={!isStarted ? () => setMinutes(10) : null}
           />
-        )}
-        {isStarted && (
           <RoundedButton
-            size={100}
-            title="pause"
-            onPress={() => setIsStarted(!isStarted)}
+            size={70}
+            title={20}
+            onPress={!isStarted ? () => setMinutes(20) : null}
           />
-        )}
+          <RoundedButton
+            size={70}
+            title={30}
+            onPress={!isStarted ? () => setMinutes(30) : null}
+          />
+        </View>
+        <View style={styles.timeInputWrapper}>
+          <TextInput label={"Time you want to focus"} disabled={isStarted} />
+        </View>
+      </View>
+      <View style={styles.startButtonWrapper}>
+        <RoundedButton
+          size={100}
+          title={!isStarted ? "start" : "pause"}
+          onPress={() => setIsStarted(!isStarted)}
+        />
+      </View>
+      <View style={styles.backButtonWrapper}>
+        <RoundedButton
+          style={{ backgroundColor: "red" }}
+          size={60}
+          title="&larr;"
+        />
       </View>
     </View>
   );
@@ -61,13 +95,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  buttonWrapper: {
-    flex: 0.2,
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 15,
-  },
   title: {
     color: colors.white,
     fontSize: fontSizes.xl,
@@ -76,6 +103,33 @@ const styles = StyleSheet.create({
     color: colors.white,
     fontSize: fontSizes.lg,
     fontWeight: "bold",
+  },
+  timerControlsWrapper: {
+    flex: 0.35,
+    padding: 30,
+  },
+  timeInputWrapper: {
+    backgroundColor: colors.white,
+  },
+  timerControlButtons: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: 30,
+    marginBottom: 30,
+  },
+  startButtonWrapper: {
+    flex: 0.2,
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "top",
+    padding: 10,
+  },
+  backButtonWrapper: {
+    flex: 0.1,
+    justifyContent: "center",
+    alignItems: "center",
+    paddingBottom: 40,
   },
 });
 
