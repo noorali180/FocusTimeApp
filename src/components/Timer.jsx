@@ -65,7 +65,27 @@ function Timer({ focusedSubject, onTimerEnd, clearSubject }) {
           />
         </View>
         <View style={styles.timeInputWrapper}>
-          <TextInput label={"Time you want to focus"} disabled={isStarted} />
+          <Text
+            style={{
+              backgroundColor: colors.primary,
+              color: colors.white,
+              fontSize: 16,
+              paddingBottom: 5,
+            }}
+          >
+            Enter time you want to focus (max 60):
+          </Text>
+          <TextInput
+            value={minutes}
+            disabled={isStarted}
+            onChangeText={(value) => {
+              const cusTime = parseInt(value);
+
+              if (!cusTime || cusTime > 60) return;
+
+              setMinutes(cusTime);
+            }}
+          />
         </View>
       </View>
       <View style={styles.startButtonWrapper}>
