@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
   StyleSheet,
   Text,
@@ -5,12 +6,14 @@ import {
   Vibration,
   TouchableOpacity,
 } from "react-native";
+import { useKeepAwake } from "expo-keep-awake";
+import { ProgressBar, TextInput } from "react-native-paper";
+
+import { colors } from "../utils/colors";
+import { fontSizes, spacing } from "../utils/sizes";
+
 import { Countdown } from "./CountDown";
 import { RoundedButton } from "./RoundedButton";
-import { useState } from "react";
-import { fontSizes, spacing } from "../utils/sizes";
-import { colors } from "../utils/colors";
-import { ProgressBar, TextInput } from "react-native-paper";
 
 const ONE_SECOND_IN_MS = 1000;
 
@@ -23,11 +26,20 @@ const PATTERN = [
 ];
 
 function Timer({ focusedSubject, onTimerEnd, clearSubject }) {
+  useKeepAwake();
+
   const [isStarted, setIsStarted] = useState(false);
   const [progress, setProgress] = useState(1);
   const [minutes, setMinutes] = useState(0.1);
 
   //// (progress) => {setProgress(progress)}
+
+  const onEnd = (reset) => {
+    Vibration.vibrate(PATTERN);
+    setIsStarted(false);
+    setProgress(1);
+    reset();
+  };
 
   return (
     <View style={styles.container}>
@@ -36,9 +48,7 @@ function Timer({ focusedSubject, onTimerEnd, clearSubject }) {
           minutes={minutes}
           isPaused={!isStarted}
           onProgress={setProgress}
-          onEnd={() => {
-            Vibration.vibrate(PATTERN);
-          }}
+          onEnd={onEnd}
         />
         <View style={{ padding: spacing.xxl, alignItems: "center" }}>
           <Text style={styles.title}>Focusing on:</Text>
@@ -116,6 +126,7 @@ function Timer({ focusedSubject, onTimerEnd, clearSubject }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    paddingTop: 30,
   },
   countDown: {
     flex: 0.5,
@@ -134,6 +145,7 @@ const styles = StyleSheet.create({
   timerControlsWrapper: {
     flex: 0.35,
     padding: 30,
+    paddingTop: 0,
   },
   timeInputWrapper: {
     backgroundColor: colors.white,
@@ -143,7 +155,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     marginTop: 30,
-    marginBottom: 30,
+    marginBottom: 15,
   },
   startButtonWrapper: {
     flex: 0.2,
@@ -156,7 +168,7 @@ const styles = StyleSheet.create({
     flex: 0.1,
     justifyContent: "center",
     alignItems: "center",
-    paddingBottom: 40,
+    paddingBottom: 25,
   },
   backButton: {
     flex: 1,
