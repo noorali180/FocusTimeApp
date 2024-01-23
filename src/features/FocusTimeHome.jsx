@@ -30,9 +30,6 @@ function FocusTimeHome({ addSubject }) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    // flex: 1,
-  },
   inputContainer: {
     padding: spacing.md,
     paddingTop: spacing.xxl,
@@ -43,6 +40,7 @@ const styles = StyleSheet.create({
   textInput: {
     flex: 1,
     marginRight: spacing.sm,
+    backgroundColor: colors.inputBg,
   },
   button: {
     justifyContent: "center",

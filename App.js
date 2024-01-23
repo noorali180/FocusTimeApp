@@ -8,7 +8,50 @@ import FocusHistory from "./src/features/FocusHistory";
 
 export default function App() {
   const [curSubject, setCurSubject] = useState(null);
-  const [history, setHistory] = useState([]);
+  const [history, setHistory] = useState([
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+    "test",
+  ]);
 
   return (
     <SafeAreaView style={styles.container}>

@@ -57,7 +57,7 @@ function Timer({ focusedSubject, onTimerEnd, clearSubject }) {
           <Text style={styles.titleTask}>{focusedSubject}</Text>
         </View>
       </View>
-      <View style={{ paddingBottom: 5, paddingTop: 10 }}>
+      <View style={{ paddingBottom: 5, paddingTop: 8 }}>
         <ProgressBar
           color={colors.secondary}
           progress={progress}
@@ -86,15 +86,15 @@ function Timer({ focusedSubject, onTimerEnd, clearSubject }) {
           <Text
             style={{
               backgroundColor: colors.primary,
-              color: colors.white,
-              fontSize: 16,
+              color: colors.tertiary,
+              fontSize: fontSizes.md,
               paddingBottom: 5,
             }}
           >
             Enter time you want to focus (max 60):
           </Text>
           <TextInput
-            // value={minutes}
+            backgroundColor={colors.inputBg}
             disabled={isStarted}
             onChangeText={(value) => {
               const cusTime = parseInt(value);
@@ -108,6 +108,12 @@ function Timer({ focusedSubject, onTimerEnd, clearSubject }) {
       </View>
       <View style={styles.startButtonWrapper}>
         <RoundedButton
+          textStyle={{
+            letterSpacing: 1.5,
+            textTransform: "uppercase",
+            fontSize: fontSizes.lg,
+            fontWeight: "bold",
+          }}
           size={100}
           title={!isStarted ? "start" : "pause"}
           onPress={() => setIsStarted(!isStarted)}
@@ -132,7 +138,7 @@ function Timer({ focusedSubject, onTimerEnd, clearSubject }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingTop: 30,
+    paddingTop: spacing.xxl,
   },
   countDown: {
     flex: 0.5,
@@ -140,17 +146,20 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   title: {
-    color: colors.white,
-    fontSize: fontSizes.xl,
+    color: colors.tertiary,
+    fontSize: fontSizes.md,
+    fontWeight: "bold",
+    textTransform: "uppercase",
+    letterSpacing: 3,
   },
   titleTask: {
     color: colors.white,
-    fontSize: fontSizes.lg,
-    fontWeight: "bold",
+    fontSize: fontSizes.xl,
+    letterSpacing: 1,
   },
   timerControlsWrapper: {
     flex: 0.35,
-    padding: 30,
+    padding: spacing.lg,
     paddingTop: 0,
   },
   timeInputWrapper: {
@@ -160,21 +169,21 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginTop: 30,
-    marginBottom: 15,
+    marginTop: spacing.xl,
+    marginBottom: spacing.md,
   },
   startButtonWrapper: {
     flex: 0.2,
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "top",
-    padding: 10,
+    padding: spacing.sm,
   },
   backButtonWrapper: {
     flex: 0.1,
     justifyContent: "center",
     alignItems: "center",
-    paddingBottom: 25,
+    paddingBottom: spacing.xl,
   },
   backButton: {
     flex: 1,
@@ -183,7 +192,7 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   backButtonText: {
-    fontSize: 25,
+    fontSize: fontSizes.lg,
     color: colors.tertiary,
   },
 });
